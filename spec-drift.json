@@ -12,10 +12,14 @@
       "changed": false
     },
     "ard": {
-      "changed": false
+      "changed": true,
+      "issue": "https://github.com/ora/standards/issues/40",
+      "since": "2026-11-30"
     },
     "auth-md": {
-      "changed": false
+      "changed": true,
+      "issue": "https://github.com/ora/standards/issues/41",
+      "since": "2026-11-30"
     },
     "mpp": {
       "changed": false
