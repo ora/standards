@@ -4,14 +4,14 @@ full_name: AI Catalog
 job: find
 order: 2
 status: early
-status_note: Draft; MCP Server Cards (final) point to it; small real use
+status_note: v0.9 release candidate for v1.0; MCP Server Cards (final) and ARD read it; small real use
 tagline: site's AI list
 phrase: A site's list of its AI offerings
 analogy: Your site's table of contents for AI.
 looks_like: /.well-known/ai-catalog.json
-when_to_use: When you publish that same list for MCP Server Cards and older tools. Serve one file at both addresses.
+when_to_use: When you publish a list of your AI tools for MCP Server Cards clients and ARD registries. Serve one file at both addresses.
 backers: Linux Foundation working group (MCP and A2A communities)
-reality_check: Early, with live catalogs at GitHub, Buildkite, Hugging Face and Cloudflare's developer docs. [The working group's own list](https://github.com/Agent-Card/awesome-ai-catalogs) has 26, mostly small sites. ARD tools look for `ard.json` first and may skip the old address, so serve the same file at both `ai-catalog.json` and `ard.json`.
+reality_check: Early, with live catalogs at GitHub, Buildkite, Hugging Face and Cloudflare's developer docs. [The working group's own list](https://github.com/Agent-Card/awesome-ai-catalogs) has 28, mostly small sites. ARD now reads `ai-catalog.json` too and tells new publishers to use it; serving the same file at `ard.json` keeps older ARD tools working.
 links:
   - label: ai-catalog.io
     url: https://ai-catalog.io/
@@ -21,15 +21,15 @@ links:
     url: https://github.com/modelcontextprotocol/modelcontextprotocol/pull/2127
 related:
   - id: ard
-    note: ARD calls ai-catalog its predecessor. ai-catalog sees itself as the lightweight publishing format; it was split off, not retired.
+    note: Since December 2026, an ARD entry is an ai-catalog entry and ARD's file is an ai-catalog file. ARD adds search and registries on top.
   - id: nlweb
     note: A catalog can list an NLWeb endpoint.
-last_verified: "2026-10-30"
+last_verified: "2026-12-16"
 spec_sources:
   - kind: git-path
     repo: Agent-Card/ai-catalog
     path: specification
-    pin: "7ee97d9655a13e1f6442ab505982c03db17134ea"
+    pin: "be002ea8dea4b8e919018bac80f2f5fd42e1dba7"
 ---
 
 ## How it works
@@ -42,6 +42,8 @@ An entry can also carry optional Trust Manifests: claims about the tool, such as
 
 ## Who's behind it
 
-It's developed in a [Linux Foundation working repository](https://github.com/Agent-Card/ai-catalog) (started October 2025) with members from the MCP and A2A communities, and published at [ai-catalog.io](https://ai-catalog.io/). Even the group's name is inconsistent: ai-catalog.io calls it the "Agent Card Working Group," while Google thanks the "AI Catalog Working Group."
+The current spec is v0.9, published on November 19, 2026 as a release candidate for v1.0. It's developed in a [Linux Foundation working repository](https://github.com/Agent-Card/ai-catalog) (started October 2025) with members from the MCP and A2A communities, and published at [ai-catalog.io](https://ai-catalog.io/). Even the group's name is inconsistent: ai-catalog.io calls it the "Agent Card Working Group," while Google thanks the "AI Catalog Working Group."
 
-Its biggest recent boost: [MCP's "Server Cards" proposal](https://github.com/modelcontextprotocol/modelcontextprotocol/pull/2127) points discovery at `ai-catalog.json`; it was [marked final](https://github.com/modelcontextprotocol/modelcontextprotocol/blob/main/seps/2127-mcp-server-cards.md) on October 6, 2026. ARD calls ai-catalog its predecessor, but ai-catalog sees itself as a lightweight publishing format that stays separate, loosely linked to ARD for now: it was split off, not retired.
+Its biggest recent boost: [MCP's "Server Cards" proposal](https://github.com/modelcontextprotocol/modelcontextprotocol/pull/2127) points discovery at `ai-catalog.json`; it was [marked final](https://github.com/modelcontextprotocol/modelcontextprotocol/blob/main/seps/2127-mcp-server-cards.md) on October 6, 2026.
+
+ARD used to call ai-catalog its predecessor and kept only a loose link to it. In December 2026 ARD reversed that: [ADR-0015](https://github.com/ards-project/ard-spec/blob/main/adr/0015-ard-entry-is-a-catalog-entry.md) makes every ARD entry an ai-catalog entry, and [ADR-0016](https://github.com/ards-project/ard-spec/blob/main/adr/0016-well-known-document-is-a-catalog-document.md) makes ARD's file an ai-catalog file and tells new publishers to use `ai-catalog.json`. Both decisions are still marked "Proposed" in the ARD repository.
