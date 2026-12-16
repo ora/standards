@@ -16,7 +16,7 @@
           "kind": "git-path",
           "repo": "ards-project/ard-spec",
           "path": "spec",
-          "pin": "eca2857d0c9b7b27aa2fb72fe3bb69fcd0d18ea9"
+          "pin": "a118f799770b318760682889adf2f45d0ac154f6"
         }
       ]
     },
